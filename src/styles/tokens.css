@@ -1,0 +1,73 @@
+/*
+ * Satu-satunya tempat nilai hex boleh ditulis.
+ * Sumber: HANDOFF.md dan tokens.json (--tel-black dan --tel-white hanya ada di tokens.json).
+ */
+:root,
+[data-theme='light'] {
+  --tel-red: #ed1e28;
+  --tel-maroon: #b6252a;
+  --tel-gray-dark: #58585a;
+  --tel-gray-light: #959597;
+  --tel-black: #000000;
+  --tel-white: #ffffff;
+
+  --page: #f4f4f5;
+  --card: #ffffff;
+  --surface-100: #ffffff;
+  --surface-200: #f4f4f5;
+  --ink: #000000;
+  --ink-muted: #58585a;
+  --border-subtle: #d9d9db;
+  --border-control: #8a8a8d;
+  --primary: #b6252a;
+  --primary-hover: #8f1a1f;
+  --on-primary: #ffffff;
+  --accent: #ed1e28;
+  --on-accent: #000000;
+  --focus-ring: #000000;
+  --success: #00695f;
+  --warning: #8a5200;
+  --danger: var(--primary);
+  --info: #1f5fa8;
+  --tint-primary: #fbeaea;
+  --tint-success: #e0f2ef;
+  --tint-warning: #fbefdc;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+[data-theme='dark'] {
+  --page: #131314;
+  --card: #1e1e20;
+  --surface-100: #131314;
+  --surface-200: #1e1e20;
+  --ink: #ffffff;
+  --ink-muted: #a9a9ac;
+  --border-subtle: #2e2e31;
+  --border-control: #76767a;
+  --primary: #ff6b71;
+  --primary-hover: #ff9a9e;
+  --on-primary: #131314;
+  --focus-ring: #ffffff;
+  --success: #3dd6c0;
+  --warning: #ffb84d;
+  --info: #7db4f5;
+  --tint-primary: #3a1c1e;
+  --tint-success: #12302c;
+  --tint-warning: #3a2a10;
+}

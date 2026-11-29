@@ -1,0 +1,19 @@
+.dashboard__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.dashboard__meter,
+.dashboard__meter div {
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+}
+
+.dashboard__meter {
+  background: var(--tint-success);
+}
+
+.dashboard__meter div {
+  background: var(--success);
+}

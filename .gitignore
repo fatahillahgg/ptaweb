@@ -1,0 +1,13 @@
+# Dokumen desain: belum untuk diunggah
+docs/
+
+node_modules/
+dist/
+*.log
+*.local
+.env
+.env.*
+.claude/
+.vscode/
+.idea/
+.DS_Store

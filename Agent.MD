@@ -1,0 +1,81 @@
+# Agent.MD
+
+Panduan untuk agen AI dan developer yang mengerjakan repo ini.
+
+## Proyek
+
+Frontend web **Manajemen Pelanggar BEAM** (Proyek Capstone Design): sistem ETLE kampus untuk mendeteksi kendaraan beam yang melawan arus di Telkom University. Pengguna: Satpam dan Operator CCTV.
+
+Stack: React 19, Vite 8, React Router 8, lucide-react, CSS biasa. JavaScript (JSX), tanpa TypeScript.
+
+## Perintah
+
+Butuh Node.js 22.22 atau lebih baru.
+
+| Perintah | Fungsi |
+| --- | --- |
+| `npm install` | Pasang dependensi |
+| `npm run dev` | Dev server di http://localhost:5173 |
+| `npm run lint` | Periksa kode dengan oxlint |
+| `npm run build` | Build produksi ke `dist/` |
+| `npm run preview` | Jalankan hasil build |
+
+## Struktur
+
+```
+src/
+  App.jsx              Rute
+  auth.js              Sesi tiruan (sessionStorage)
+  format.js            Format tanggal bahasa Indonesia
+  useDocumentTitle.js  Judul tab
+  data/mock.js         Satu-satunya data contoh
+  styles/tokens.css    Token warna, jarak, radius, fon
+  styles/base.css      Gaya dasar dan kelas bersama (.card, .eyebrow, .text-muted)
+  layout/              Menu samping dan kerangka halaman
+  components/          Komponen bersama, CSS di sebelahnya
+  pages/               Satu file per halaman
+```
+
+## Acuan desain
+
+Ada di `docs/design/` (`HANDOFF.md`, `desain/tokens.json`, `desain/*.dc.html`). Folder `docs/` **sengaja tidak diunggah** (lihat `.gitignore`), jadi hanya ada di komputer pemilik proyek. Jangan commit folder itu tanpa izin.
+
+File `.dc.html` adalah acuan tampilan dan perilaku, bukan kode produksi. Sintaks `{{ ... }}`, `<sc-for>`, `<sc-if>`, dan `DCLogic` milik editor desain; tulis ulang dalam React.
+
+## Aturan
+
+- Warna hanya lewat CSS variables dari `src/styles/tokens.css`. Jangan menulis hex, `rgb()`, atau nama warna di file lain (`transparent` dan `currentColor` boleh).
+- Jarak dan radius memakai `--space-*` dan `--radius-*`. Ukuran di luar skala disusun dengan `calc()` dari token. Ukuran huruf dan dimensi komponen mengikuti angka di desain.
+- Satu tombol utama (isi `--primary`) per layar; aksi lain tombol garis atau teks.
+- Status selalu warna + ikon + kata (Terverifikasi, Belum terverifikasi, Gagal).
+- Teks putih tidak boleh di atas `--accent`; `--tel-gray-light` tidak untuk teks.
+- Panel login kiri dan menu samping: `--tel-maroon` dengan `--tel-white` di kedua tema.
+- Fokus keyboard: outline 2px `--focus-ring`, offset 2px. Target sentuh minimal 44px.
+- Elemen asli: `<button>`, `<a href>` (lewat `Link`), `<input>` dengan `<label>`, `<table>` dengan `<th scope="col">`.
+- Ikon Lucide, `strokeWidth={1.5}`, ukuran 16/20/24px. Tanpa emoji.
+- Teks antarmuka bahasa Indonesia baku. Waktu format 24 jam dengan titik (08.12 WIB).
+- Responsif: menu samping tersusun ke atas di bawah 800px; tabel lebar bergulir horizontal. Uji di 360px, 768px, 1280px.
+- Tidak ada plat nomor dan tidak ada kategori kendaraan.
+- Jangan menggambar ulang logo Telkom University.
+- Catat setiap perubahan di `CHANGELOG.MD`.
+
+## Data
+
+Komponen mengambil data lewat fungsi async di `src/data/mock.js`. Data contoh baru ditaruh di file itu. Saat backend siap, ganti isi fungsi dengan panggilan API dan pertahankan bentuk datanya.
+
+Satu pelanggaran: id, waktu deteksi, kamera (1 atau 2), daftar foto (1 atau lebih), status (belum terverifikasi / terverifikasi). Dashboard butuh agregat per hari, per jam, dan per status.
+
+Autentikasi di `src/auth.js` hanya tiruan: isian apa pun diterima selama tidak kosong. Ini bukan pengamanan dan wajib diganti sebelum dipakai sungguhan.
+
+## Status halaman
+
+| Halaman | Acuan | Status |
+| --- | --- | --- |
+| Login | `01-login.dc.html` | Selesai |
+| Layout dan menu samping | semua halaman | Selesai |
+| Dashboard | `02-dashboard.dc.html` | Selesai |
+| Data pelanggar | `03-data-pelanggar.dc.html` | Belum |
+| Dialog detail | `04-detail-pelanggar.dc.html` | Belum |
+| Verifikasi | `05-verifikasi.dc.html` | Belum |
+
+Tema gelap sudah punya token (`data-theme="dark"` pada `<html>`), tetapi belum ada tombol pengganti tema.

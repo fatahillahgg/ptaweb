@@ -1,0 +1,120 @@
+.chart {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-6);
+}
+
+.chart__title {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.chart__legend,
+.chart__plot {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.chart__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chart__swatch {
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-sm);
+}
+
+.chart__swatch--solid {
+  background: var(--primary);
+}
+
+.chart__swatch--tinted {
+  border: 2px solid var(--primary);
+  background: var(--tint-primary);
+}
+
+.chart__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: auto;
+}
+
+.chart__plot {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  height: 190px;
+}
+
+.chart__column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.chart__value,
+.chart__axis span {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.chart__stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.chart__bar {
+  width: 100%;
+}
+
+.chart__bar:first-child {
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.chart__bar--solid {
+  background: var(--primary);
+}
+
+.chart__bar--tinted {
+  border: 2px solid var(--primary);
+  border-bottom: 0;
+  background: var(--tint-primary);
+}
+
+.chart__axis {
+  display: flex;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.chart__axis span {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--ink-muted);
+  text-align: center;
+}
