@@ -1,0 +1,13 @@
+# Salinan lokal dokumen desain, tidak perlu diunggah
+docs/design - Copy/
+
+node_modules/
+dist/
+*.log
+*.local
+.env
+.env.*
+.claude/
+.vscode/
+.idea/
+.DS_Store
