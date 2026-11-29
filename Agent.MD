@@ -102,7 +102,7 @@ Tidak ada halaman Verifikasi terpisah; verifikasi dilakukan di tab Belum terveri
 
 Konten setelah login mengisi seluruh lebar layar. Batas `max-width: 1200px` di file desain sengaja tidak dipakai (permintaan pemilik proyek); jangan ditambahkan kembali.
 
-Grafik "Tujuh hari terakhir" menampilkan tooltip berisi jumlah terverifikasi dan belum terverifikasi saat batang disorot, difokuskan, atau diketuk (`showTooltip` pada `BarChart`). Tambahan ini tidak ada di file desain.
+Kedua grafik Dashboard menampilkan tooltip saat batang disorot, difokuskan, atau diketuk (`showTooltip` pada `BarChart`). Grafik per jam ditumpuk dua: menit 00–29 (bawah) dan 30–59 (atas), dari `hourly: [{ hour, firstHalf, secondHalf }]`. Grafik tujuh hari menampilkan terverifikasi dan belum terverifikasi. Tooltip dan pembagian per setengah jam tidak ada di file desain.
 
 Satu perbedaan teks dari desain, sudah disetujui: catatan di dialog belum terverifikasi berbunyi "pindah ke tab Terverifikasi" (di desain "pindah ke Data pelanggar").
 

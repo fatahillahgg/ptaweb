@@ -87,13 +87,16 @@ export default function BarChart({ title, description, legend, bars, showTooltip
                     {totals[index]}
                   </span>
                   <span className="chart__stack" aria-hidden="true">
-                    {bar.segments.map((segment) => (
-                      <span
-                        key={segment.key}
-                        className={`chart__bar chart__bar--${segment.variant}`}
-                        style={{ height: barHeight(segment.value) }}
-                      />
-                    ))}
+                    {/* Nilai nol tidak digambar agar garis tepinya tidak tersisa. */}
+                    {bar.segments
+                      .filter((segment) => segment.value > 0)
+                      .map((segment) => (
+                        <span
+                          key={segment.key}
+                          className={`chart__bar chart__bar--${segment.variant}`}
+                          style={{ height: barHeight(segment.value) }}
+                        />
+                      ))}
                   </span>
                 </Mark>
               </li>

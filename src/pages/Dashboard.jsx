@@ -14,14 +14,24 @@ const DAILY_LEGEND = [
   { variant: 'tinted', label: 'Belum terverifikasi' },
 ]
 
+const HOURLY_LEGEND = [
+  { variant: 'solid', label: 'Menit 00–29' },
+  { variant: 'tinted', label: 'Menit 30–59' },
+]
+
 function toHourlyBars(hourly) {
-  return hourly.map(({ hour, count }) => {
+  return hourly.map(({ hour, firstHalf, secondHalf }) => {
     const label = String(hour).padStart(2, '0')
+    const range = `Pukul ${label}.00–${label}.59 WIB`
     return {
       key: label,
       label,
-      description: `Pukul ${label}.00 WIB: ${count} pelanggar`,
-      segments: [{ key: 'count', value: count, variant: 'solid' }],
+      title: range,
+      description: `${range}: ${firstHalf + secondHalf} pelanggar, ${firstHalf} pada menit 00–29, ${secondHalf} pada menit 30–59`,
+      segments: [
+        { key: 'secondHalf', value: secondHalf, variant: 'tinted' },
+        { key: 'firstHalf', value: firstHalf, variant: 'solid' },
+      ],
     }
   })
 }
@@ -79,7 +89,9 @@ export default function Dashboard() {
         <BarChart
           title="Pelanggar per jam, hari ini"
           description="Jumlah pelanggar terdeteksi tiap jam (WIB)"
+          legend={HOURLY_LEGEND}
           bars={toHourlyBars(data.hourly)}
+          showTooltip
         />
         <BarChart
           title="Tujuh hari terakhir"

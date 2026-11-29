@@ -9,16 +9,18 @@ const dashboard = {
   // Pelanggar hari ini menurut status.
   today: { verified: 31, unverified: 16 },
   // Pelanggar hari ini per jam (WIB), 08 sampai 16.
+  // firstHalf: menit 00-29, secondHalf: menit 30-59. Total per jam mengikuti desain;
+  // pembagiannya karangan.
   hourly: [
-    { hour: 8, count: 12 },
-    { hour: 9, count: 7 },
-    { hour: 10, count: 5 },
-    { hour: 11, count: 4 },
-    { hour: 12, count: 3 },
-    { hour: 13, count: 4 },
-    { hour: 14, count: 5 },
-    { hour: 15, count: 4 },
-    { hour: 16, count: 3 },
+    { hour: 8, firstHalf: 7, secondHalf: 5 },
+    { hour: 9, firstHalf: 4, secondHalf: 3 },
+    { hour: 10, firstHalf: 2, secondHalf: 3 },
+    { hour: 11, firstHalf: 3, secondHalf: 1 },
+    { hour: 12, firstHalf: 1, secondHalf: 2 },
+    { hour: 13, firstHalf: 2, secondHalf: 2 },
+    { hour: 14, firstHalf: 3, secondHalf: 2 },
+    { hour: 15, firstHalf: 1, secondHalf: 3 },
+    { hour: 16, firstHalf: 2, secondHalf: 1 },
   ],
   // Tujuh hari terakhir, urut dari yang terlama. Entri terakhir adalah hari ini.
   daily: [
