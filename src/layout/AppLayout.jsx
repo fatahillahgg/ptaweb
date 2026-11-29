@@ -1,4 +1,4 @@
-import { LayoutGrid, List, LogOut, SquareCheckBig } from 'lucide-react'
+import { LayoutGrid, List, LogOut } from 'lucide-react'
 import { Link, Navigate, NavLink, Outlet } from 'react-router'
 import { isSignedIn, signOut } from '../auth.js'
 import './AppLayout.css'
@@ -6,7 +6,6 @@ import './AppLayout.css'
 const MENU = [
   { to: '/dashboard', label: 'Dashboard', Icon: LayoutGrid },
   { to: '/data-pelanggar', label: 'Data pelanggar', Icon: List },
-  { to: '/verifikasi', label: 'Verifikasi', Icon: SquareCheckBig },
 ]
 
 const icon = { size: 20, strokeWidth: 1.5, 'aria-hidden': true }

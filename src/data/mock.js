@@ -44,20 +44,19 @@ function violation(id, time, camera, photoCount, status) {
 }
 
 // Contoh baris tabel dari desain. Jumlahnya tidak sama dengan angka ringkasan di atas.
-// Jumlah foto pelanggar yang belum terverifikasi tidak ada di desain (karangan).
 const violations = [
   violation('p01', '08:12', 1, 3, 'verified'),
   violation('p02', '08:31', 1, 2, 'verified'),
-  violation('p03', '09:05', 2, 4, 'verified'),
-  violation('p04', '10:14', 1, 1, 'verified'),
-  violation('p05', '11:38', 2, 3, 'verified'),
-  violation('p06', '12:20', 1, 2, 'verified'),
-  violation('p07', '15:33', 2, 3, 'verified'),
-  violation('p08', '08:47', 2, 2, 'unverified'),
-  violation('p09', '09:26', 2, 3, 'unverified'),
-  violation('p10', '11:02', 1, 1, 'unverified'),
-  violation('p11', '13:41', 1, 2, 'unverified'),
-  violation('p12', '14:09', 2, 3, 'unverified'),
+  violation('p03', '08:47', 2, 3, 'unverified'),
+  violation('p04', '09:05', 2, 4, 'verified'),
+  violation('p05', '09:26', 2, 2, 'unverified'),
+  violation('p06', '10:14', 1, 1, 'verified'),
+  violation('p07', '11:02', 1, 4, 'unverified'),
+  violation('p08', '11:38', 2, 3, 'verified'),
+  violation('p09', '12:20', 1, 2, 'verified'),
+  violation('p10', '13:41', 1, 1, 'unverified'),
+  violation('p11', '14:09', 2, 2, 'unverified'),
+  violation('p12', '15:33', 2, 3, 'verified'),
 ]
 
 function findViolation(id) {
@@ -75,23 +74,31 @@ export async function fetchDashboard() {
   return structuredClone(dashboard)
 }
 
-// Urut dari waktu deteksi paling awal.
-export async function fetchViolations(status) {
-  const matches = violations.filter((item) => item.status === status)
-  matches.sort((a, b) => a.detectedAt.localeCompare(b.detectedAt))
-  return structuredClone(matches)
+// Semua pelanggaran, urut dari waktu deteksi paling awal.
+export async function fetchViolations() {
+  const sorted = violations.toSorted((a, b) => a.detectedAt.localeCompare(b.detectedAt))
+  return structuredClone(sorted)
+}
+
+function setStatus(id, status) {
+  const target = findViolation(id)
+  if (target.status === status) return
+  target.status = status
+
+  // Angka ringkasan ikut berubah agar Dashboard konsisten.
+  const step = status === 'verified' ? 1 : -1
+  for (const counts of [dashboard.today, dashboard.daily.at(-1)]) {
+    counts.verified += step
+    counts.unverified -= step
+  }
 }
 
 export async function verifyViolation(id) {
-  const target = findViolation(id)
-  if (target.status === 'verified') return
-  target.status = 'verified'
+  setStatus(id, 'verified')
+}
 
-  // Angka ringkasan ikut berubah agar Dashboard konsisten.
-  for (const counts of [dashboard.today, dashboard.daily.at(-1)]) {
-    counts.verified += 1
-    counts.unverified -= 1
-  }
+export async function unverifyViolation(id) {
+  setStatus(id, 'unverified')
 }
 
 // Tiruan: hanya mengembalikan nama berkas, belum ada berkas yang diunduh.

@@ -26,7 +26,7 @@ Butuh Node.js 22.22 atau lebih baru.
 src/
   App.jsx              Rute
   auth.js              Sesi tiruan (sessionStorage)
-  format.js            Format tanggal, waktu WIB, dan nama kamera
+  format.js            Format tanggal, waktu WIB, nama kamera, dan sebutan pelanggaran
   useDocumentTitle.js  Judul tab
   useResource.js       Memuat data async
   data/mock.js         Satu-satunya data contoh
@@ -39,7 +39,7 @@ src/
 
 ## Acuan desain
 
-Ada di `docs/design/` (`HANDOFF.md`, `desain/tokens.json`, `desain/*.dc.html`). Folder `docs/` **sengaja tidak diunggah** (lihat `.gitignore`), jadi hanya ada di komputer pemilik proyek. Jangan commit folder itu tanpa izin.
+Ada di `docs/design/` (`HANDOFF.md`, `desain/tokens.json`, `desain/*.dc.html`) dan ikut disimpan di repo. Jika ada handoff baru, taruh langsung di susunan itu (jangan di subfolder tambahan), lalu bandingkan dengan kode.
 
 File `.dc.html` adalah acuan tampilan dan perilaku, bukan kode produksi. Sintaks `{{ ... }}`, `<sc-for>`, `<sc-if>`, dan `DCLogic` milik editor desain; tulis ulang dalam React.
 
@@ -71,8 +71,9 @@ Bentuk di kode: `{ id, detectedAt, camera, photos: [{ id }], status }`, dengan `
 | Fungsi | Hasil |
 | --- | --- |
 | `fetchDashboard()` | Agregat Dashboard |
-| `fetchViolations(status)` | Daftar pelanggaran, urut waktu deteksi |
+| `fetchViolations()` | Semua pelanggaran, urut waktu deteksi |
 | `verifyViolation(id)` | Mengubah status menjadi terverifikasi |
+| `unverifyViolation(id)` | Mengembalikan status menjadi belum terverifikasi |
 | `downloadEvidence(id)` | Nama berkas ZIP bukti |
 | `downloadPhoto(id, nomor)` | Nama berkas foto |
 
@@ -80,7 +81,8 @@ Yang masih tiruan dan harus dikerjakan saat backend siap:
 
 - Foto belum punya berkas; thumbnail dan galeri menampilkan kotak pengganti. Tambahkan URL foto dan tampilkan dengan `<img>`.
 - Unduhan hanya menampilkan pesan; belum ada berkas ZIP, PDF, atau JPG yang dibuat.
-- Verifikasi hanya tersimpan di memori dan hilang saat halaman dimuat ulang.
+- Perubahan status hanya tersimpan di memori dan hilang saat halaman dimuat ulang.
+- Pembatalan verifikasi langsung terjadi tanpa konfirmasi, mengikuti desain. Bersama backend, tambahkan catatan audit (siapa dan kapan mengubah status) dan dialog konfirmasi.
 - Baris contoh tidak sama jumlahnya dengan angka ringkasan Dashboard (keduanya mengikuti contoh di desain).
 
 Autentikasi di `src/auth.js` hanya tiruan: isian apa pun diterima selama tidak kosong. Ini bukan pengamanan dan wajib diganti sebelum dipakai sungguhan.
@@ -92,8 +94,12 @@ Autentikasi di `src/auth.js` hanya tiruan: isian apa pun diterima selama tidak k
 | Login | `01-login.dc.html` | Selesai |
 | Layout dan menu samping | semua halaman | Selesai |
 | Dashboard | `02-dashboard.dc.html` | Selesai |
-| Data pelanggar | `03-data-pelanggar.dc.html` | Selesai (data tiruan) |
-| Dialog detail | `04-detail-pelanggar.dc.html` | Selesai (foto dan unduhan tiruan) |
-| Verifikasi | `05-verifikasi.dc.html` | Selesai (data tiruan) |
+| Data pelanggar (dua tab) | `03-data-pelanggar.dc.html` | Selesai (data tiruan) |
+| Dialog belum terverifikasi | `04-detail-belum-terverifikasi.dc.html` | Selesai (foto tiruan) |
+| Dialog terverifikasi | `05-detail-terverifikasi.dc.html` | Selesai (foto dan unduhan tiruan) |
+
+Tidak ada halaman Verifikasi terpisah; verifikasi dilakukan di tab Belum terverifikasi.
+
+Satu perbedaan teks dari desain, sudah disetujui: catatan di dialog belum terverifikasi berbunyi "pindah ke tab Terverifikasi" (di desain "pindah ke Data pelanggar").
 
 Tema gelap sudah punya token (`data-theme="dark"` pada `<html>`), tetapi belum ada tombol pengganti tema.

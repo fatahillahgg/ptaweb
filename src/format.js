@@ -29,3 +29,6 @@ export const formatTime = (iso) => clock.format(new Date(iso)).replace(':', '.')
 /** Contoh: 2026-11-24 */
 export const formatDateStamp = (iso) => dateStamp.format(new Date(iso))
 export const formatCamera = (camera) => `Kamera ${camera}`
+/** Contoh: Kamera 1 pukul 08.12 */
+export const describeViolation = ({ camera, detectedAt }) =>
+  `${formatCamera(camera)} pukul ${formatTime(detectedAt)}`

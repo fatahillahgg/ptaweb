@@ -187,7 +187,7 @@ body:has(.violation-dialog[open]) {
   gap: var(--space-2);
 }
 
-.violation-dialog__downloads {
+.violation-dialog__buttons {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);

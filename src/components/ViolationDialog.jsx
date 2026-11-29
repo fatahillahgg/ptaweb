@@ -1,4 +1,4 @@
-import { Camera, ChevronLeft, ChevronRight, Download, X } from 'lucide-react'
+import { Camera, ChevronLeft, ChevronRight, CircleCheck, Download, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { downloadEvidence, downloadPhoto } from '../data/mock.js'
 import { formatCamera, formatTime } from '../format.js'
@@ -8,7 +8,7 @@ import './ViolationDialog.css'
 
 const icon = { size: 20, strokeWidth: 1.5, 'aria-hidden': true }
 
-export default function ViolationDialog({ violation, onClose }) {
+export default function ViolationDialog({ violation, onClose, onChangeStatus }) {
   const dialogRef = useRef(null)
   const [photoIndex, setPhotoIndex] = useState(0)
   const [download, setDownload] = useState(null) // null | { name, note } | { failed: true }
@@ -26,6 +26,13 @@ export default function ViolationDialog({ violation, onClose }) {
   const count = violation.photos.length
   const number = photoIndex + 1
   const { label: statusLabel, Icon: StatusIcon } = STATUS[violation.status]
+  const verified = violation.status === 'verified'
+
+  // Tutup dulu, baru ubah status, agar halaman bisa mengatur fokus sesudahnya.
+  function changeStatus() {
+    close()
+    onChangeStatus(violation)
+  }
 
   function showPhoto(index) {
     setPhotoIndex(index)
@@ -154,20 +161,32 @@ export default function ViolationDialog({ violation, onClose }) {
           <button type="button" className="btn btn--text" onClick={close}>
             Tutup
           </button>
-          <div className="violation-dialog__downloads">
-            <button type="button" className="btn btn--outline" onClick={downloadCurrentPhoto}>
-              <Download {...icon} />
-              Unduh foto ini
+          {verified ? (
+            <div className="violation-dialog__buttons">
+              <button type="button" className="btn btn--outline" onClick={changeStatus}>
+                Batalkan verifikasi
+              </button>
+              <button type="button" className="btn btn--outline" onClick={downloadCurrentPhoto}>
+                <Download {...icon} />
+                Unduh foto ini
+              </button>
+              <button type="button" className="btn btn--primary" onClick={downloadAll}>
+                <Download {...icon} />
+                Unduh bukti
+              </button>
+            </div>
+          ) : (
+            <button type="button" className="btn btn--primary" onClick={changeStatus}>
+              <CircleCheck {...icon} />
+              Verifikasi pelanggar
             </button>
-            <button type="button" className="btn btn--primary" onClick={downloadAll}>
-              <Download {...icon} />
-              Unduh bukti
-            </button>
-          </div>
+          )}
         </div>
 
         <p className="text-muted">
-          Bukti berisi semua foto tangkapan dan lembar data pelanggar (PDF) dalam satu berkas ZIP.
+          {verified
+            ? 'Bukti berisi semua foto tangkapan dan lembar data pelanggar (PDF) dalam satu berkas ZIP.'
+            : 'Periksa semua foto sebelum memverifikasi. Pelanggar yang diverifikasi pindah ke tab Terverifikasi.'}
         </p>
       </div>
     </dialog>

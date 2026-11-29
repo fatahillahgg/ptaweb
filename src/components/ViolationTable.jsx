@@ -1,9 +1,9 @@
-import { formatCamera, formatTime } from '../format.js'
+import { Camera } from 'lucide-react'
+import { formatTime, formatCamera, describeViolation } from '../format.js'
 import StatusBadge from './StatusBadge.jsx'
 import './ViolationTable.css'
 
-/** Tabel pelanggar. Isi kolom Gambar dan Aksi ditentukan halaman pemakai. */
-export default function ViolationTable({ rows, minWidth, emptyText, renderImage, renderAction }) {
+export default function ViolationTable({ rows, emptyText, pendingIds, onOpen, onChangeStatus }) {
   return (
     <section className="card violation-table">
       <p className="violation-table__count text-muted" role="status">
@@ -16,7 +16,7 @@ export default function ViolationTable({ rows, minWidth, emptyText, renderImage,
         role="region"
         aria-label="Tabel pelanggar"
       >
-        <table style={{ minWidth }}>
+        <table>
           <thead>
             <tr>
               <th scope="col">Gambar</th>
@@ -27,17 +27,50 @@ export default function ViolationTable({ rows, minWidth, emptyText, renderImage,
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
-              <tr key={row.id}>
-                <td className="violation-table__image">{renderImage(row)}</td>
-                <td className="violation-table__time">{formatTime(row.detectedAt)}</td>
-                <td>{formatCamera(row.camera)}</td>
-                <td>
-                  <StatusBadge status={row.status} />
-                </td>
-                <td>{renderAction(row)}</td>
-              </tr>
-            ))}
+            {rows.map((row) => {
+              const action = row.status === 'verified' ? 'Batalkan verifikasi' : 'Verifikasi'
+              return (
+                <tr key={row.id}>
+                  <td className="violation-table__image">
+                    <button
+                      type="button"
+                      className="thumbnail"
+                      onClick={() => onOpen(row)}
+                      aria-label={`Lihat ${row.photos.length} foto tangkapan ${describeViolation(row)}`}
+                    >
+                      <Camera size={20} strokeWidth={1.5} aria-hidden="true" />
+                      {row.photos.length} foto
+                    </button>
+                  </td>
+                  <td className="violation-table__time">{formatTime(row.detectedAt)}</td>
+                  <td className="violation-table__camera">{formatCamera(row.camera)}</td>
+                  <td>
+                    <StatusBadge status={row.status} />
+                  </td>
+                  <td>
+                    <div className="violation-table__actions">
+                      <button
+                        type="button"
+                        className="btn btn--outline"
+                        onClick={() => onOpen(row)}
+                        aria-label={`Lihat detail ${describeViolation(row)}`}
+                      >
+                        Lihat detail
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn--outline"
+                        onClick={() => onChangeStatus(row)}
+                        disabled={pendingIds.includes(row.id)}
+                        aria-label={`${action} ${describeViolation(row)}`}
+                      >
+                        {action}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       </div>
