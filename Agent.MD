@@ -102,6 +102,8 @@ Tidak ada halaman Verifikasi terpisah; verifikasi dilakukan di tab Belum terveri
 
 Konten setelah login mengisi seluruh lebar layar. Batas `max-width: 1200px` di file desain sengaja tidak dipakai (permintaan pemilik proyek); jangan ditambahkan kembali.
 
+Grafik "Tujuh hari terakhir" menampilkan tooltip berisi jumlah terverifikasi dan belum terverifikasi saat batang disorot, difokuskan, atau diketuk (`showTooltip` pada `BarChart`). Tambahan ini tidak ada di file desain.
+
 Satu perbedaan teks dari desain, sudah disetujui: catatan di dialog belum terverifikasi berbunyi "pindah ke tab Terverifikasi" (di desain "pindah ke Data pelanggar").
 
 Tema gelap sudah punya token (`data-theme="dark"` pada `<html>`), tetapi belum ada tombol pengganti tema.

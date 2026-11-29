@@ -30,6 +30,7 @@ function toDailyBars(daily) {
   return daily.map(({ date, verified, unverified }) => ({
     key: date,
     label: formatShortDay(date),
+    title: formatLongDate(date),
     description: `${formatLongDate(date)}: ${verified + unverified} pelanggar, ${verified} terverifikasi, ${unverified} belum terverifikasi`,
     segments: [
       { key: 'unverified', value: unverified, variant: 'tinted' },
@@ -85,6 +86,7 @@ export default function Dashboard() {
           description="Pelanggar per hari menurut status verifikasi"
           legend={DAILY_LEGEND}
           bars={toDailyBars(data.daily)}
+          showTooltip
         />
       </div>
     </>

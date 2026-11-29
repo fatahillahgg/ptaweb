@@ -17,6 +17,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 - Halaman dan menu "Verifikasi" yang terpisah.
 
+### Ditambahkan (permintaan setelah desain)
+
+- Tooltip pada grafik "Tujuh hari terakhir": tanggal, jumlah terverifikasi, dan jumlah belum terverifikasi. Muncul saat disorot kursor, difokuskan dengan keyboard, atau diketuk.
+
 ### Ditambahkan
 
 - Proyek React + Vite dengan React Router, lucide-react, dan oxlint.
