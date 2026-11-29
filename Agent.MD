@@ -1,109 +1,120 @@
-# Agent.MD
+# Agent.MD: panduan pengembangan backend
 
-Panduan untuk agen AI dan developer yang mengerjakan repo ini.
+**Manajemen Pelanggar BEAM** adalah sistem ETLE kampus untuk mendeteksi kendaraan beam yang melawan arus. Pengguna web: Satpam dan Operator CCTV.
 
-## Proyek
+Frontend (React + Vite) sudah jadi dan masih memakai data contoh. **Backend belum ada.**
 
-Frontend web **Manajemen Pelanggar BEAM** (Proyek Capstone Design): sistem ETLE kampus untuk mendeteksi kendaraan beam yang melawan arus di Telkom University. Pengguna: Satpam dan Operator CCTV.
+Situs demo: https://fatahillahgg.github.io/ptaweb/
 
-Stack: React 19, Vite 8, React Router 8, lucide-react, CSS biasa. JavaScript (JSX), tanpa TypeScript.
-
-## Perintah
+## Menjalankan
 
 Butuh Node.js 22.22 atau lebih baru.
 
-| Perintah | Fungsi |
-| --- | --- |
-| `npm install` | Pasang dependensi |
-| `npm run dev` | Dev server di http://localhost:5173 |
-| `npm run lint` | Periksa kode dengan oxlint |
-| `npm run build` | Build produksi ke `dist/` |
-| `npm run preview` | Jalankan hasil build |
-
-## Struktur
-
 ```
-src/
-  App.jsx              Rute
-  auth.js              Sesi tiruan (sessionStorage)
-  format.js            Format tanggal, waktu WIB, nama kamera, dan sebutan pelanggaran
-  useDocumentTitle.js  Judul tab
-  useResource.js       Memuat data async
-  data/mock.js         Satu-satunya data contoh
-  styles/tokens.css    Token warna, jarak, radius, fon
-  styles/base.css      Gaya dasar dan kelas bersama (.card, .btn, .eyebrow, .text-muted)
-  layout/              Menu samping dan kerangka halaman
-  components/          Komponen bersama, CSS di sebelahnya
-  pages/               Satu file per halaman
+npm install
+npm run dev      # http://localhost:5173
+npm run lint
+npm run build    # hasil di dist/
+npm run deploy   # terbitkan ke GitHub Pages
 ```
 
-## Acuan desain
+## File yang disambungkan ke backend
 
-Ada di `docs/design/` (`HANDOFF.md`, `desain/tokens.json`, `desain/*.dc.html`) dan ikut disimpan di repo. Jika ada handoff baru, taruh langsung di susunan itu (jangan di subfolder tambahan), lalu bandingkan dengan kode.
-
-File `.dc.html` adalah acuan tampilan dan perilaku, bukan kode produksi. Sintaks `{{ ... }}`, `<sc-for>`, `<sc-if>`, dan `DCLogic` milik editor desain; tulis ulang dalam React.
-
-## Aturan
-
-- Warna hanya lewat CSS variables dari `src/styles/tokens.css`. Jangan menulis hex, `rgb()`, atau nama warna di file lain (`transparent` dan `currentColor` boleh).
-- Jarak dan radius memakai `--space-*` dan `--radius-*`. Ukuran di luar skala disusun dengan `calc()` dari token. Ukuran huruf dan dimensi komponen mengikuti angka di desain.
-- Satu tombol utama (isi `--primary`) per layar; aksi lain tombol garis atau teks.
-- Status selalu warna + ikon + kata (Terverifikasi, Belum terverifikasi, Gagal).
-- Teks putih tidak boleh di atas `--accent`; `--tel-gray-light` tidak untuk teks.
-- Panel login kiri dan menu samping: `--tel-maroon` dengan `--tel-white` di kedua tema.
-- Fokus keyboard: outline 2px `--focus-ring`, offset 2px. Target sentuh minimal 44px.
-- Elemen asli: `<button>`, `<a href>` (lewat `Link`), `<input>` dengan `<label>`, `<table>` dengan `<th scope="col">`.
-- Ikon Lucide, `strokeWidth={1.5}`, ukuran 16/20/24px. Tanpa emoji.
-- Teks antarmuka bahasa Indonesia baku. Waktu format 24 jam dengan titik (08.12 WIB).
-- Responsif: menu samping tersusun ke atas di bawah 800px; tabel lebar bergulir horizontal. Uji di 360px, 768px, 1280px.
-- Tidak ada plat nomor dan tidak ada kategori kendaraan.
-- Jangan menggambar ulang logo Telkom University.
-- Catat setiap perubahan di `CHANGELOG.MD`.
-
-## Data
-
-Komponen mengambil data lewat fungsi async di `src/data/mock.js`. Data contoh baru ditaruh di file itu. Saat backend siap, ganti isi fungsi dengan panggilan API dan pertahankan bentuk datanya.
-
-Satu pelanggaran: id, waktu deteksi, kamera (1 atau 2), daftar foto (1 atau lebih), status (belum terverifikasi / terverifikasi). Dashboard butuh agregat per hari, per jam, dan per status.
-
-Bentuk di kode: `{ id, detectedAt, camera, photos: [{ id }], status }`, dengan `detectedAt` ISO 8601 dan `status` bernilai `verified` atau `unverified`.
-
-| Fungsi | Hasil |
-| --- | --- |
-| `fetchDashboard()` | Agregat Dashboard |
-| `fetchViolations()` | Semua pelanggaran, urut waktu deteksi |
-| `verifyViolation(id)` | Mengubah status menjadi terverifikasi |
-| `unverifyViolation(id)` | Mengembalikan status menjadi belum terverifikasi |
-| `downloadEvidence(id)` | Nama berkas ZIP bukti |
-| `downloadPhoto(id, nomor)` | Nama berkas foto |
-
-Yang masih tiruan dan harus dikerjakan saat backend siap:
-
-- Foto belum punya berkas; thumbnail dan galeri menampilkan kotak pengganti. Tambahkan URL foto dan tampilkan dengan `<img>`.
-- Unduhan hanya menampilkan pesan; belum ada berkas ZIP, PDF, atau JPG yang dibuat.
-- Perubahan status hanya tersimpan di memori dan hilang saat halaman dimuat ulang.
-- Pembatalan verifikasi langsung terjadi tanpa konfirmasi, mengikuti desain. Bersama backend, tambahkan catatan audit (siapa dan kapan mengubah status) dan dialog konfirmasi.
-- Baris contoh tidak sama jumlahnya dengan angka ringkasan Dashboard (keduanya mengikuti contoh di desain).
-
-Autentikasi di `src/auth.js` hanya tiruan: isian apa pun diterima selama tidak kosong. Ini bukan pengamanan dan wajib diganti sebelum dipakai sungguhan.
-
-## Status halaman
-
-| Halaman | Acuan | Status |
+| File | Isi sekarang | Yang harus dilakukan |
 | --- | --- | --- |
-| Login | `01-login.dc.html` | Selesai |
-| Layout dan menu samping | semua halaman | Selesai |
-| Dashboard | `02-dashboard.dc.html` | Selesai |
-| Data pelanggar (dua tab) | `03-data-pelanggar.dc.html` | Selesai (data tiruan) |
-| Dialog belum terverifikasi | `04-detail-belum-terverifikasi.dc.html` | Selesai (foto tiruan) |
-| Dialog terverifikasi | `05-detail-terverifikasi.dc.html` | Selesai (foto dan unduhan tiruan) |
+| `src/data/mock.js` | Semua data contoh | Ganti isi fungsinya dengan panggilan API |
+| `src/auth.js` | Sesi tiruan, isian apa pun diterima | Ganti dengan login ke server |
+| `src/pages/Login.jsx` | Hanya memeriksa kolom kosong | Tangani username atau kata sandi salah |
+| `src/components/ViolationTable.jsx`, `ViolationDialog.jsx` | Kotak pengganti foto | Tampilkan foto dengan `<img>` |
 
-Tidak ada halaman Verifikasi terpisah; verifikasi dilakukan di tab Belum terverifikasi.
+## API (usulan, silakan disesuaikan)
 
-Konten setelah login mengisi seluruh lebar layar. Batas `max-width: 1200px` di file desain sengaja tidak dipakai (permintaan pemilik proyek); jangan ditambahkan kembali.
+Pertahankan nama fungsi dan bentuk datanya agar halaman tidak perlu diubah.
 
-Kedua grafik Dashboard menampilkan tooltip saat batang disorot, difokuskan, atau diketuk (`showTooltip` pada `BarChart`). Isinya hanya kotak warna, angka, dan kata "Pelanggar" per seri; jangan tambahkan judul atau nama seri karena sudah ada di legenda dan sumbu. Grafik per jam ditumpuk dua: menit 00–29 (bawah) dan 30–59 (atas), dari `hourly: [{ hour, firstHalf, secondHalf }]`. Grafik tujuh hari ditumpuk terverifikasi dan belum terverifikasi. Tooltip dan pembagian per setengah jam tidak ada di file desain.
+| Fungsi di frontend | Endpoint | Hasil |
+| --- | --- | --- |
+| `signIn` | `POST /api/auth/login` | Sesi; `401` bila salah |
+| `signOut` | `POST /api/auth/logout` | Sesi berakhir |
+| `fetchDashboard()` | `GET /api/dashboard` | Objek dashboard |
+| `fetchViolations()` | `GET /api/violations` | Larik pelanggaran, **urut waktu deteksi naik** |
+| `verifyViolation(id)` | `POST /api/violations/{id}/verify` | Status menjadi `verified` |
+| `unverifyViolation(id)` | `POST /api/violations/{id}/unverify` | Status menjadi `unverified` |
+| `downloadEvidence(id)` | `GET /api/violations/{id}/evidence` | ZIP: semua foto + lembar data PDF |
+| `downloadPhoto(id, nomor)` | `GET /api/violations/{id}/photos/{nomor}` | JPG; nomor mulai dari 1 |
 
-Satu perbedaan teks dari desain, sudah disetujui: catatan di dialog belum terverifikasi berbunyi "pindah ke tab Terverifikasi" (di desain "pindah ke Data pelanggar").
+Fungsi harus melempar galat bila respons gagal (`fetch` tidak melakukannya sendiri: periksa `response.ok`). Halaman sudah menampilkan pesan gagalnya.
 
-Tema gelap sudah punya token (`data-theme="dark"` pada `<html>`), tetapi belum ada tombol pengganti tema.
+### Pelanggaran
+
+```json
+{
+  "id": "p03",
+  "detectedAt": "2026-11-24T08:47:00+07:00",
+  "camera": 2,
+  "photos": [{ "id": "p03-1", "url": "/media/p03-1.jpg" }],
+  "status": "unverified"
+}
+```
+
+- `camera`: angka `1` atau `2`.
+- `photos`: minimal satu. `url` **belum dipakai** frontend; tambahkan saat foto tersedia.
+- `status`: `"verified"` atau `"unverified"`.
+- Tidak ada plat nomor dan kategori kendaraan.
+
+### Dashboard
+
+```json
+{
+  "date": "2026-11-24",
+  "today": { "verified": 31, "unverified": 16 },
+  "hourly": [{ "hour": 8, "firstHalf": 7, "secondHalf": 5 }],
+  "daily": [{ "date": "2026-11-24", "verified": 31, "unverified": 16 }]
+}
+```
+
+- `hourly`: jam 08 sampai 16 WIB. `firstHalf` = menit 00-29, `secondHalf` = menit 30-59.
+- `daily`: tujuh hari, urut dari yang terlama; entri terakhir hari ini.
+- Total dan persentase dihitung frontend. Backend harus menjaga angka `today`, `hourly`, dan `daily` konsisten.
+
+### Nama berkas unduhan
+
+```
+bukti_Kamera-1_2026-11-24_0812.zip
+bukti_Kamera-1_2026-11-24_0812_foto-2.jpg
+```
+
+Kirim lewat header `Content-Disposition`. Sekarang `downloadEvidence` dan `downloadPhoto` hanya mengembalikan nama berkas untuk ditampilkan; versi aslinya harus mengunduh berkas, lalu mengembalikan namanya.
+
+## Kebutuhan di sisi server
+
+- Semua endpoint selain login wajib memeriksa sesi. Penjagaan rute di frontend bukan pengamanan.
+- Catat siapa dan kapan mengubah status verifikasi (audit).
+- Pembatalan verifikasi sekarang tanpa konfirmasi; pertimbangkan menambahkannya.
+
+## Menyambungkan saat pengembangan
+
+Tambahkan proxy di `vite.config.js` (ganti port sesuai backend):
+
+```js
+export default defineConfig({
+  plugins: [react()],
+  server: { proxy: { '/api': 'http://localhost:8000' } },
+})
+```
+
+GitHub Pages hanya melayani file statis. Backend harus dipasang di server lain dengan HTTPS, mengizinkan CORS dari `https://fatahillahgg.github.io`, dan frontend perlu alamat API lengkap (misalnya variabel `VITE_API_URL`). Cara lain: backend ikut menyajikan isi `dist/` sehingga satu alamat.
+
+## Belum diputuskan
+
+- `GET /api/violations` mengembalikan data hari ini saja atau semua? Belum ada filter tanggal dan paginasi.
+- Cara sesi (cookie atau token) dan peran Satpam/Operator.
+- Teks pesan untuk login yang salah (tidak ada di desain).
+
+## Aturan bila mengubah frontend
+
+- Acuan desain: `docs/design/`. File `.dc.html` hanya acuan, bukan kode produksi.
+- Warna hanya lewat variabel di `src/styles/tokens.css`; jarak dan radius dari token.
+- Teks antarmuka bahasa Indonesia baku; waktu 24 jam dengan titik (08.12 WIB); ikon Lucide, tanpa emoji.
+- Elemen asli (`button`, `a`, `label`, `table`), fokus keyboard terlihat, uji di 360px, 768px, dan 1280px.
+- Sengaja berbeda dari desain: konten selebar layar (jangan batasi 1200px), grafik per jam dibagi dua, tooltip grafik hanya angka dan kata "Pelanggar", catatan dialog berbunyi "pindah ke tab Terverifikasi".
+- Catat perubahan di `CHANGELOG.MD`.

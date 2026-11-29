@@ -7,7 +7,8 @@ import './styles/base.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* BASE_URL bernilai /ptaweb/ saat dibuild untuk GitHub Pages, selain itu /. */}
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>
   </StrictMode>,
