@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Data pelanggar, detail belum terverifikasi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+.telu{--page:#f4f4f5;--card:#ffffff;--tint-primary:#fbeaea;--tint-success:#e0f2ef;--tint-warning:#fbefdc;--tel-maroon:#b6252a;--surface-100:#ffffff;--surface-200:#f4f4f5;--ink:#000000;--ink-muted:#58585a;--border-subtle:#d9d9db;--border-control:#8a8a8d;--primary:#b6252a;--primary-hover:#8f1a1f;--on-primary:#ffffff;--focus-ring:#000000;--success:#00695f;--warning:#8a5200;--danger:#b6252a;--font-sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.telu[data-theme="dark"]{--page:#131314;--card:#1e1e20;--tint-primary:#3a1c1e;--tint-success:#12302c;--tint-warning:#3a2a10;--surface-100:#131314;--surface-200:#1e1e20;--ink:#ffffff;--ink-muted:#a9a9ac;--border-subtle:#2e2e31;--border-control:#76767a;--primary:#ff6b71;--primary-hover:#ff9a9e;--on-primary:#131314;--focus-ring:#ffffff;--success:#3dd6c0;--warning:#ffb84d;--danger:#ff6b71}
+.telu a:focus-visible,.telu button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.telu .nav-link{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:#ffffff;font:600 14px/22px var(--font-sans);text-decoration:none}
+.telu .nav-link:hover{text-decoration:underline}
+.telu .nav-link[aria-current="page"]{background:#ffffff;color:var(--tel-maroon)}
+.telu input.field{box-sizing:border-box;width:100%;height:48px;padding:0 12px;border:1px solid var(--border-control);border-radius:8px;background:var(--card);color:var(--ink);font:400 16px/24px var(--font-sans)}
+.telu .btn-outline{min-height:44px;padding:0 16px;border:1px solid var(--primary);border-radius:8px;background:transparent;color:var(--primary);font:600 14px/22px var(--font-sans);cursor:pointer}
+.telu .btn-outline:hover{color:var(--primary-hover);border-color:var(--primary-hover)}
+.telu th{padding:12px 16px;background:var(--page);color:var(--ink-muted);font:600 12px/18px var(--font-sans);letter-spacing:.04em;text-align:left;text-transform:uppercase}
+.telu td{padding:8px 16px;border-top:1px solid var(--border-subtle);color:var(--ink);font:400 14px/22px var(--font-sans)}
+</style>
+</helmet>
+<div class="telu" data-theme="{{theme}}" style="position: relative; min-height: 1200px; display: flex; flex-wrap: wrap; background: var(--page); color: var(--ink); font-family: var(--font-sans);">
+
+  <nav aria-label="Menu utama" style="flex: 1 1 240px; max-width: 280px; min-width: 0; box-sizing: border-box; padding: 32px 16px; display: flex; flex-direction: column; gap: 32px; background: var(--tel-maroon);">
+    <div style="padding: 0 12px;">
+      <p style="margin: 0 0 4px; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff;">Proyek Capstone Design</p>
+      <p style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700; color: #ffffff;">Manajemen Pelanggar BEAM</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1;">
+      <a class="nav-link" href="Dashboard.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg>Dashboard</a>
+      <a class="nav-link" href="#" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Data pelanggar</a>
+    </div>
+    <a class="nav-link" href="Main.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>Keluar</a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 24px; max-width: 1200px;">
+
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px;">
+      <div>
+        <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; color: var(--ink);">Data pelanggar</h1>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted);">Pelanggar ETLE yang terdeteksi kamera, belum dan sudah diverifikasi petugas</p>
+      </div>
+    </div>
+
+
+    <sc-if value="{{hasDone}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display: flex; gap: 8px; align-items: flex-start; padding: 12px; border: 1px solid var(--success); border-radius: 8px; color: var(--success); font-size: 14px; line-height: 22px; font-weight: 600;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px;"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+        <span>{{doneMsg}}</span>
+      </div>
+    </sc-if>
+    <div role="tablist" aria-label="Status verifikasi" style="display: flex; flex-wrap: wrap; gap: 8px 24px; border-bottom: 1px solid var(--border-subtle);">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 48px; padding: 0 4px; margin-bottom: -1px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-bottom: 3px solid {{t.line}}; background: transparent; color: {{t.fg}}; font: 600 16px/24px var(--font-sans); cursor: pointer;">
+          {{t.label}}
+          <span style="padding: 0 8px; border-radius: 999px; background: {{t.pillBg}}; color: {{t.pillFg}}; font-size: 12px; line-height: 20px; font-weight: 600;">{{t.count}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+      <div role="group" aria-label="Filter kamera" style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+          <button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 48px; padding: 0 16px; border-radius: 8px; font: 600 14px/22px var(--font-sans); cursor: pointer; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid {{f.bd}};">{{f.label}}</button>
+        </sc-for>
+      </div>
+
+    <section style="border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--card); overflow: hidden;">
+      <div style="padding: 16px 24px;">
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted);">Menampilkan {{shown}} data</p>
+      </div>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; min-width: 720px; border-collapse: collapse;">
+          <thead>
+            <tr><th scope="col">Gambar</th><th scope="col">Waktu</th><th scope="col">Lokasi</th><th scope="col">Status</th><th scope="col">Aksi</th></tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+              <tr>
+                <td style="width: 112px;">
+                  <button type="button" onClick="{{r.open}}" aria-label="Lihat {{r.n}} foto tangkapan {{r.place}} pukul {{r.time}}" style="cursor: pointer; padding: 0; font-family: inherit; box-sizing: border-box; width: 96px; height: 64px; border: 1px solid var(--border-control); border-radius: 4px; background: var(--surface-200); color: var(--ink-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; line-height: 18px; font-weight: 600;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                    {{r.n}} foto
+                  </button>
+                </td>
+                <td style="font-family: var(--font-mono);">{{r.time}}</td>
+                <td>{{r.place}}</td>
+                <td>
+                  <sc-if value="{{r.done}}" hint-placeholder-val="{{ false }}">
+                    <span style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 12px 2px 8px; border: 1px solid var(--success); border-radius: 999px; color: var(--success); font-size: 12px; line-height: 18px; font-weight: 600;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>Terverifikasi</span>
+                  </sc-if>
+                  <sc-if value="{{r.pending}}" hint-placeholder-val="{{ true }}">
+                    <span style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 12px 2px 8px; border: 1px solid var(--warning); border-radius: 999px; color: var(--warning); font-size: 12px; line-height: 18px; font-weight: 600;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Belum terverifikasi</span>
+                  </sc-if>
+                </td>
+                <td>
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <button type="button" class="btn-outline" onClick="{{r.open}}">Lihat detail</button>
+                    <sc-if value="{{r.pending}}" hint-placeholder-val="{{ true }}">
+                      <button type="button" class="btn-outline" onClick="{{r.verify}}">Verifikasi</button>
+                    </sc-if>
+                    <sc-if value="{{r.done}}" hint-placeholder-val="{{ false }}">
+                      <button type="button" class="btn-outline" onClick="{{r.undo}}">Batalkan verifikasi</button>
+                    </sc-if>
+                  </div>
+                </td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; padding: 24px; border-top: 1px solid var(--border-subtle); font-size: 14px; line-height: 22px; color: var(--ink);">{{emptyText}}</p>
+      </sc-if>
+    </section>
+  </main>
+  <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.6); display: flex; align-items: flex-start; justify-content: center; padding: 48px 24px; box-sizing: border-box;">
+      <div role="dialog" aria-modal="true" aria-labelledby="detail-title" style="width: 100%; max-width: 720px; box-sizing: border-box; padding: 24px; border-radius: 16px; background: var(--card); color: var(--ink); display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+          <div>
+            <h2 id="detail-title" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; color: var(--ink);">Detail pelanggar</h2>
+            <p style="margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted);">{{sel.place}}, pukul {{sel.time}} WIB</p>
+          </div>
+          <button type="button" onClick="{{close}}" aria-label="Tutup detail" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-control); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="position: relative;">
+            <div role="img" aria-label="Foto {{photoNo}} dari {{photoCount}}, {{sel.place}} pukul {{sel.time}}" style="aspect-ratio: 16 / 9; width: 100%; box-sizing: border-box; border: 1px solid var(--border-control); border-radius: 8px; background: var(--surface-200); color: var(--ink-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 14px; line-height: 22px; font-weight: 600;">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              Foto tangkapan {{photoNo}}
+            </div>
+            <button type="button" onClick="{{prev}}" disabled="{{atStart}}" aria-label="Foto sebelumnya" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-control); border-radius: 999px; background: var(--surface-100); color: var(--ink); cursor: pointer; opacity: {{prevOpacity}};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+            <button type="button" onClick="{{next}}" disabled="{{atEnd}}" aria-label="Foto berikutnya" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-control); border-radius: 999px; background: var(--surface-100); color: var(--ink); cursor: pointer; opacity: {{nextOpacity}};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+            <span style="position: absolute; right: 12px; bottom: 12px; padding: 2px 12px; border-radius: 999px; background: var(--surface-100); color: var(--ink); font-size: 12px; line-height: 18px; font-weight: 600;">Foto {{photoNo}} dari {{photoCount}}</span>
+          </div>
+          <div role="group" aria-label="Pilih foto" style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{photos}}" as="ph" hint-placeholder-count="3">
+              <button type="button" onClick="{{ph.pick}}" aria-label="Foto {{ph.no}}" aria-pressed="{{ph.on}}" style="box-sizing: border-box; width: 88px; height: 56px; padding: 0; border-radius: 4px; background: var(--surface-200); color: var(--ink-muted); cursor: pointer; font: 600 12px/18px var(--font-sans); border: {{ph.border}};">{{ph.no}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <dl style="margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
+          <div><dt style="font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted);">Lokasi</dt><dd style="margin: 0; font-size: 16px; line-height: 26px; color: var(--ink);">{{sel.place}}</dd></div>
+          <div><dt style="font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted);">Waktu</dt><dd style="margin: 0; font-family: var(--font-mono); font-size: 16px; line-height: 26px; color: var(--ink);">{{sel.time}} WIB</dd></div>
+          <div><dt style="font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted);">Jumlah foto</dt><dd style="margin: 0; font-size: 16px; line-height: 26px; color: var(--ink);">{{photoCount}}</dd></div>
+          <div><dt style="font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted);">Status</dt><sc-if value="{{selDone}}" hint-placeholder-val="{{ true }}"><dd style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 16px; line-height: 26px; font-weight: 600; color: var(--success);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>Terverifikasi</dd></sc-if><sc-if value="{{selPending}}" hint-placeholder-val="{{ false }}"><dd style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 16px; line-height: 26px; font-weight: 600; color: var(--warning);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Belum terverifikasi</dd></sc-if></div>
+        </dl>
+        <sc-if value="{{selDone}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 24px;">
+        <sc-if value="{{hasDl}}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="display: flex; gap: 8px; align-items: flex-start; padding: 12px; border: 1px solid var(--success); border-radius: 8px; color: var(--success); font-size: 14px; line-height: 22px; font-weight: 600;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px;"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+            <span>Mengunduh <span style="font-family: var(--font-mono);">{{dlName}}</span> ({{dlNote}}).</span>
+          </div>
+        </sc-if>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <button type="button" onClick="{{close}}" style="min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--ink); font: 600 14px/22px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">Tutup</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn-outline" onClick="{{undoSel}}">Batalkan verifikasi</button>
+            <button type="button" class="btn-outline" onClick="{{dlPhoto}}" style="display: inline-flex; align-items: center; gap: 8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Unduh foto ini</button>
+            <button type="button" onClick="{{dlAll}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--primary); color: var(--on-primary); font: 600 14px/22px var(--font-sans); cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Unduh bukti</button>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted);">Bukti berisi semua foto tangkapan dan lembar data pelanggar (PDF) dalam satu berkas ZIP.</p>
+</div>
+        </sc-if>
+        <sc-if value="{{selPending}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <button type="button" onClick="{{close}}" style="min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--ink); font: 600 14px/22px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">Tutup</button>
+          <button type="button" onClick="{{verifySel}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--primary); color: var(--on-primary); font: 600 14px/22px var(--font-sans); cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>Verifikasi pelanggar</button>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted);">Periksa semua foto sebelum memverifikasi. Pelanggar yang diverifikasi pindah ke Data pelanggar.</p>
+</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Tampilan"},"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tab: 'pending', cam: 'all', sel: { id: 3, time: '08.47', place: 'Kamera 2', n: 3, verified: false }, pi: 0, dl: null, lastDone: '',
+      rows: [
+        { id: 1, time: '08.12', place: 'Kamera 1', n: 3, verified: true },
+        { id: 2, time: '08.31', place: 'Kamera 1', n: 2, verified: true },
+        { id: 3, time: '08.47', place: 'Kamera 2', n: 3, verified: false },
+        { id: 4, time: '09.05', place: 'Kamera 2', n: 4, verified: true },
+        { id: 5, time: '09.26', place: 'Kamera 2', n: 2, verified: false },
+        { id: 6, time: '10.14', place: 'Kamera 1', n: 1, verified: true },
+        { id: 7, time: '11.02', place: 'Kamera 1', n: 4, verified: false },
+        { id: 8, time: '11.38', place: 'Kamera 2', n: 3, verified: true },
+        { id: 9, time: '12.20', place: 'Kamera 1', n: 2, verified: true },
+        { id: 10, time: '13.41', place: 'Kamera 1', n: 1, verified: false },
+        { id: 11, time: '14.09', place: 'Kamera 2', n: 2, verified: false },
+        { id: 12, time: '15.33', place: 'Kamera 2', n: 3, verified: true }
+      ]
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const byCam = s.rows.filter((r) => s.cam === 'all' || r.place === s.cam);
+    const nPending = byCam.filter((r) => !r.verified).length;
+    const nDone = byCam.filter((r) => r.verified).length;
+    const wantDone = s.tab === 'done';
+    const list = byCam.filter((r) => r.verified === wantDone);
+    const tabDefs = [{ id: 'pending', label: 'Belum terverifikasi', count: nPending }, { id: 'done', label: 'Terverifikasi', count: nDone }];
+    const tabs = tabDefs.map((t) => {
+      const on = s.tab === t.id;
+      return {
+        label: t.label, count: t.count, on: on,
+        line: on ? 'var(--primary)' : 'transparent',
+        fg: on ? 'var(--ink)' : 'var(--ink-muted)',
+        pillBg: on ? 'var(--primary)' : 'var(--border-subtle)',
+        pillFg: on ? 'var(--on-primary)' : 'var(--ink)',
+        pick: () => this.setState({ tab: t.id, sel: null, pi: 0, dl: null })
+      };
+    });
+    const defs = [{ id: 'all', label: 'Semua kamera' }, { id: 'Kamera 1', label: 'Kamera 1' }, { id: 'Kamera 2', label: 'Kamera 2' }];
+    const filters = defs.map((d) => {
+      const on = s.cam === d.id;
+      return {
+        label: d.label, pressed: on,
+        bg: on ? 'var(--primary)' : 'transparent',
+        fg: on ? 'var(--on-primary)' : 'var(--ink)',
+        bd: on ? 'var(--primary)' : 'var(--border-control)',
+        pick: () => this.setState({ cam: d.id })
+      };
+    });
+    const sel = s.sel || { n: 0, place: '', time: '', verified: false };
+    const base = 'bukti_' + String(sel.place).replace(' ', '-') + '_2026-11-24_' + String(sel.time).replace('.', '');
+    const verify = (r) => this.setState({
+      rows: this.state.rows.map((x) => (x.id === r.id ? { ...x, verified: true } : x)),
+      lastDone: 'Pelanggar ' + r.place + ' pukul ' + r.time + ' terverifikasi dan dipindahkan ke tab Terverifikasi.', sel: null, pi: 0, dl: null
+    });
+    const undo = (r) => this.setState({
+      rows: this.state.rows.map((x) => (x.id === r.id ? { ...x, verified: false } : x)),
+      lastDone: 'Verifikasi pelanggar ' + r.place + ' pukul ' + r.time + ' dibatalkan dan dipindahkan ke tab Belum terverifikasi.', sel: null, pi: 0, dl: null
+    });
+    return {
+      theme: this.props.theme ?? 'light',
+      tabs: tabs,
+      filters: filters,
+      shown: list.length,
+      empty: list.length === 0,
+      emptyText: wantDone ? 'Belum ada pelanggar terverifikasi dari kamera ini.' : 'Semua pelanggar dari kamera ini sudah diverifikasi.',
+      hasDone: s.lastDone !== '',
+      doneMsg: s.lastDone,
+      hasSel: s.sel !== null,
+      sel: sel,
+      selDone: s.sel !== null && sel.verified,
+      selPending: s.sel !== null && !sel.verified,
+      photoNo: s.pi + 1,
+      photoCount: sel.n,
+      atStart: s.pi === 0,
+      atEnd: s.pi >= sel.n - 1,
+      prevOpacity: s.pi === 0 ? 0.4 : 1,
+      nextOpacity: s.pi >= sel.n - 1 ? 0.4 : 1,
+      prev: () => this.setState({ pi: Math.max(0, this.state.pi - 1), dl: null }),
+      next: () => this.setState({ pi: Math.min(sel.n - 1, this.state.pi + 1), dl: null }),
+      photos: Array.from({ length: sel.n }, (_, k) => ({
+        no: k + 1,
+        on: k === s.pi,
+        border: k === s.pi ? '2px solid var(--primary)' : '1px solid var(--border-control)',
+        pick: () => this.setState({ pi: k, dl: null })
+      })),
+      hasDl: s.dl !== null,
+      dlName: s.dl ? s.dl.name : '',
+      dlNote: s.dl ? s.dl.note : '',
+      dlPhoto: () => this.setState({ dl: { name: base + '_foto-' + (this.state.pi + 1) + '.jpg', note: 'foto ' + (this.state.pi + 1) + ' dari ' + sel.n } }),
+      dlAll: () => this.setState({ dl: { name: base + '.zip', note: sel.n + ' foto dan lembar data PDF' } }),
+      close: () => this.setState({ sel: null, pi: 0, dl: null }),
+      verifySel: () => verify(this.state.sel),
+      undoSel: () => undo(this.state.sel),
+      rows: list.map((r) => ({
+        time: r.time, place: r.place, n: r.n,
+        done: r.verified, pending: !r.verified,
+        open: () => this.setState({ sel: r, pi: 0, dl: null }),
+        verify: () => verify(r),
+        undo: () => undo(r)
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

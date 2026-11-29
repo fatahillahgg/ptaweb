@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Masuk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+.telu{--tel-red:#ed1e28;--tel-maroon:#b6252a;--tel-gray-dark:#58585a;--tel-gray-light:#959597;--surface-100:#ffffff;--surface-200:#f4f4f5;--ink:#000000;--ink-muted:#58585a;--border-subtle:#d9d9db;--border-control:#8a8a8d;--primary:#b6252a;--primary-hover:#8f1a1f;--on-primary:#ffffff;--accent:#ed1e28;--focus-ring:#000000;--success:#00695f;--danger:#b6252a;--font-sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.telu[data-theme="dark"]{--surface-100:#131314;--surface-200:#1e1e20;--ink:#ffffff;--ink-muted:#a9a9ac;--border-subtle:#2e2e31;--border-control:#76767a;--primary:#ff6b71;--primary-hover:#ff9a9e;--on-primary:#131314;--focus-ring:#ffffff;--success:#3dd6c0;--danger:#ff6b71}
+.telu input:focus-visible,.telu button:focus-visible,.telu a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.telu .btn-primary{width:100%;height:48px;border:0;border-radius:8px;background:var(--primary);color:var(--on-primary);font:600 16px/24px var(--font-sans);cursor:pointer}
+.telu .btn-primary:hover{background:var(--primary-hover)}
+.telu .link{color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.telu .link:hover{color:var(--primary-hover)}
+</style>
+</helmet>
+<div class="telu" data-theme="{{theme}}" style="min-height: 760px; display: flex; flex-wrap: wrap; background: var(--surface-100); color: var(--ink); font-family: var(--font-sans);">
+
+  <div style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; padding: 48px; display: flex; flex-direction: column; justify-content: center; background: var(--tel-maroon);">
+    <div style="display: flex; flex-direction: column; gap: 16px; max-width: 440px;">
+      <div style="width: 32px; height: 4px; background: #ffffff;"></div>
+      <p style="margin: 0; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff;">Proyek Capstone Design</p>
+      
+    </div><p style="margin: 0; font-size: 44px; line-height: 52px; font-weight: 800; color: #ffffff">Manajemen Pelanggar BEAM</p>
+  </div>
+
+  <div style="flex: 1 1 480px; min-width: 0; box-sizing: border-box; padding: 48px 24px; display: flex; align-items: center; justify-content: center;">
+    <div style="width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 24px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; color: var(--ink);">Masuk</h1>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted);">Gunakan akun yang diberikan administrator sistem.</p>
+      </div>
+
+      <sc-if value="{{showFailed}}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="display: flex; gap: 8px; align-items: flex-start; padding: 12px; border: 1px solid var(--danger); border-radius: 8px; color: var(--danger); font-size: 14px; line-height: 22px; font-weight: 600;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>
+          <span>Gagal masuk. Isi username dan kata sandi, lalu coba lagi.</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{showOk}}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="display: flex; gap: 8px; align-items: flex-start; padding: 12px; border: 1px solid var(--success); border-radius: 8px; color: var(--success); font-size: 14px; line-height: 22px; font-weight: 600;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px;"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+          <span>Berhasil masuk. Mengalihkan ke dasbor.</span>
+        </div>
+      </sc-if>
+
+      <form onSubmit="{{submit}}" novalidate="" style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label for="user" style="font-size: 14px; line-height: 22px; font-weight: 600; color: var(--ink);">Username</label>
+          <input id="user" name="user" type="text" autocomplete="username" value="{{user}}" onChange="{{onUser}}" aria-invalid="{{userError}}" aria-describedby="user-error" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 12px; border: 1px solid {{userBorder}}; border-radius: 8px; background: var(--surface-100); color: var(--ink); font: 400 16px/24px var(--font-sans);">
+          <sc-if value="{{userError}}" hint-placeholder-val="{{ false }}">
+            <div id="user-error" style="display: flex; gap: 8px; align-items: center; color: var(--danger); font-size: 14px; line-height: 22px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>
+              <span>Isi username.</span>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label for="pass" style="font-size: 14px; line-height: 22px; font-weight: 600; color: var(--ink);">Kata sandi</label>
+          <div style="position: relative;">
+            <input id="pass" name="pass" type="{{passType}}" autocomplete="current-password" value="{{pass}}" onChange="{{onPass}}" aria-invalid="{{passError}}" aria-describedby="pass-error" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 52px 0 12px; border: 1px solid {{passBorder}}; border-radius: 8px; background: var(--surface-100); color: var(--ink); font: 400 16px/24px var(--font-sans);">
+            <button type="button" onClick="{{toggle}}" aria-label="{{toggleLabel}}" aria-pressed="{{show}}" style="position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: var(--ink-muted); cursor: pointer;">
+              <sc-if value="{{show}}" hint-placeholder-val="{{ false }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"></path></svg>
+              </sc-if>
+              <sc-if value="{{hidden}}" hint-placeholder-val="{{ true }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </sc-if>
+            </button>
+          </div>
+          <sc-if value="{{passError}}" hint-placeholder-val="{{ false }}">
+            <div id="pass-error" style="display: flex; gap: 8px; align-items: center; color: var(--danger); font-size: 14px; line-height: 22px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>
+              <span>Isi kata sandi.</span>
+            </div>
+          </sc-if>
+        </div>
+
+        <button type="submit" class="btn-primary">Masuk</button>
+      </form>
+
+      <p style="margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted);">Belum punya akun? Hubungi administrator sistem.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;section&quot;:&quot;Tampilan&quot;},&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:760}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { user: '', pass: '', show: false, userError: false, passError: false, failed: false, ok: false };
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      theme: this.props.theme ?? 'light',
+      user: s.user,
+      pass: s.pass,
+      show: s.show,
+      hidden: !s.show,
+      passType: s.show ? 'text' : 'password',
+      toggleLabel: s.show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi',
+      userError: s.userError,
+      passError: s.passError,
+      showFailed: s.failed,
+      showOk: s.ok,
+      userBorder: s.userError ? 'var(--danger)' : 'var(--border-control)',
+      passBorder: s.passError ? 'var(--danger)' : 'var(--border-control)',
+      onUser: (e) => this.setState({ user: e.target.value, userError: false, failed: false, ok: false }),
+      onPass: (e) => this.setState({ pass: e.target.value, passError: false, failed: false, ok: false }),
+      toggle: () => this.setState({ show: !this.state.show }),
+      submit: (e) => {
+        e.preventDefault();
+        const userError = this.state.user.trim() === '';
+        const passError = this.state.pass === '';
+        const bad = userError || passError;
+        this.setState({ userError, passError, failed: bad, ok: !bad });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
