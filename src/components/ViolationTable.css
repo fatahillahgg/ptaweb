@@ -1,0 +1,77 @@
+.violation-table {
+  overflow: hidden;
+}
+
+.violation-table__count {
+  padding: var(--space-4) var(--space-6);
+}
+
+.violation-table__scroll {
+  overflow-x: auto;
+}
+
+/* Cincin fokus ditarik ke dalam agar tidak terpotong kartu. */
+.violation-table__scroll:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.violation-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.violation-table th {
+  padding: var(--space-3) var(--space-4);
+  background: var(--page);
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.violation-table td {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.violation-table td.violation-table__image {
+  width: 112px;
+}
+
+.violation-table td.violation-table__time {
+  font-family: var(--font-mono);
+}
+
+.violation-table__empty {
+  padding: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* Kotak pengganti gambar tangkapan. */
+.thumbnail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 96px;
+  height: 64px;
+  padding: 0;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  background: var(--surface-200);
+  color: var(--ink-muted);
+  font: 600 12px/18px var(--font-sans);
+}
+
+button.thumbnail {
+  cursor: pointer;
+}

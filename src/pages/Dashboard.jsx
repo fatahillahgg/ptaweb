@@ -1,12 +1,12 @@
 import { CircleCheck, Clock, List, Percent } from 'lucide-react'
-import { useEffect, useState } from 'react'
 import BarChart from '../components/BarChart.jsx'
-import Notice from '../components/Notice.jsx'
+import LoadState from '../components/LoadState.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import StatCard from '../components/StatCard.jsx'
 import { fetchDashboard } from '../data/mock.js'
 import { formatLongDate, formatShortDay } from '../format.js'
 import useDocumentTitle from '../useDocumentTitle.js'
+import useResource from '../useResource.js'
 import './Dashboard.css'
 
 const DAILY_LEGEND = [
@@ -40,31 +40,13 @@ function toDailyBars(daily) {
 
 export default function Dashboard() {
   useDocumentTitle('Dashboard')
-  const [data, setData] = useState(null)
-  const [failed, setFailed] = useState(false)
-
-  useEffect(() => {
-    let active = true
-    fetchDashboard().then(
-      (result) => active && setData(result),
-      () => active && setFailed(true),
-    )
-    return () => {
-      active = false
-    }
-  }, [])
+  const { data, failed } = useResource(fetchDashboard)
 
   if (!data) {
     return (
       <>
         <PageHeader title="Dashboard" />
-        {failed ? (
-          <Notice variant="error">Gagal memuat data. Muat ulang halaman ini.</Notice>
-        ) : (
-          <p className="text-muted" role="status">
-            Memuat data…
-          </p>
-        )}
+        <LoadState failed={failed} />
       </>
     )
   }

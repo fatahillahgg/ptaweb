@@ -1,0 +1,201 @@
+.violation-dialog {
+  width: calc(100% - var(--space-12));
+  max-width: 720px;
+  max-height: calc(100% - 2 * var(--space-12));
+  margin: var(--space-12) auto auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.violation-dialog::backdrop {
+  background: color-mix(in srgb, var(--tel-black) 60%, transparent);
+}
+
+/* Halaman di belakang tidak ikut bergulir. */
+body:has(.violation-dialog[open]) {
+  overflow: hidden;
+}
+
+.violation-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6);
+}
+
+.violation-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.violation-dialog__title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.violation-dialog__x,
+.gallery__arrow {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border-control);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.violation-dialog__x {
+  border-radius: var(--radius-md);
+  background: transparent;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gallery__stage {
+  position: relative;
+}
+
+.gallery__photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-md);
+  background: var(--surface-200);
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: var(--radius-full);
+  background: var(--surface-100);
+}
+
+.gallery__arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.gallery__arrow--prev {
+  left: var(--space-3);
+}
+
+.gallery__arrow--next {
+  right: var(--space-3);
+}
+
+.gallery__counter {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--surface-100);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.gallery__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.gallery__thumbs button {
+  width: 88px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  background: var(--surface-200);
+  color: var(--ink-muted);
+  font: 600 12px/18px var(--font-sans);
+  cursor: pointer;
+}
+
+.gallery__thumbs button[aria-pressed='true'] {
+  border: 2px solid var(--primary);
+}
+
+.violation-dialog__data {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.violation-dialog__data dt {
+  color: var(--ink-muted);
+}
+
+.violation-dialog__data dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.violation-dialog__data dd.violation-dialog__time,
+.violation-dialog__file {
+  font-family: var(--font-mono);
+}
+
+/* Nama berkas panjang boleh patah baris di layar sempit. */
+.violation-dialog__file {
+  overflow-wrap: anywhere;
+}
+
+.violation-dialog__data dd.violation-dialog__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+.violation-dialog__status svg {
+  flex-shrink: 0;
+}
+
+.violation-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.violation-dialog__downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Empat kolom data terlalu sempit di ponsel. */
+@media (max-width: 599.98px) {
+  .violation-dialog__data {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

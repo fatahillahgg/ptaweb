@@ -26,11 +26,12 @@ Butuh Node.js 22.22 atau lebih baru.
 src/
   App.jsx              Rute
   auth.js              Sesi tiruan (sessionStorage)
-  format.js            Format tanggal bahasa Indonesia
+  format.js            Format tanggal, waktu WIB, dan nama kamera
   useDocumentTitle.js  Judul tab
+  useResource.js       Memuat data async
   data/mock.js         Satu-satunya data contoh
   styles/tokens.css    Token warna, jarak, radius, fon
-  styles/base.css      Gaya dasar dan kelas bersama (.card, .eyebrow, .text-muted)
+  styles/base.css      Gaya dasar dan kelas bersama (.card, .btn, .eyebrow, .text-muted)
   layout/              Menu samping dan kerangka halaman
   components/          Komponen bersama, CSS di sebelahnya
   pages/               Satu file per halaman
@@ -65,6 +66,23 @@ Komponen mengambil data lewat fungsi async di `src/data/mock.js`. Data contoh ba
 
 Satu pelanggaran: id, waktu deteksi, kamera (1 atau 2), daftar foto (1 atau lebih), status (belum terverifikasi / terverifikasi). Dashboard butuh agregat per hari, per jam, dan per status.
 
+Bentuk di kode: `{ id, detectedAt, camera, photos: [{ id }], status }`, dengan `detectedAt` ISO 8601 dan `status` bernilai `verified` atau `unverified`.
+
+| Fungsi | Hasil |
+| --- | --- |
+| `fetchDashboard()` | Agregat Dashboard |
+| `fetchViolations(status)` | Daftar pelanggaran, urut waktu deteksi |
+| `verifyViolation(id)` | Mengubah status menjadi terverifikasi |
+| `downloadEvidence(id)` | Nama berkas ZIP bukti |
+| `downloadPhoto(id, nomor)` | Nama berkas foto |
+
+Yang masih tiruan dan harus dikerjakan saat backend siap:
+
+- Foto belum punya berkas; thumbnail dan galeri menampilkan kotak pengganti. Tambahkan URL foto dan tampilkan dengan `<img>`.
+- Unduhan hanya menampilkan pesan; belum ada berkas ZIP, PDF, atau JPG yang dibuat.
+- Verifikasi hanya tersimpan di memori dan hilang saat halaman dimuat ulang.
+- Baris contoh tidak sama jumlahnya dengan angka ringkasan Dashboard (keduanya mengikuti contoh di desain).
+
 Autentikasi di `src/auth.js` hanya tiruan: isian apa pun diterima selama tidak kosong. Ini bukan pengamanan dan wajib diganti sebelum dipakai sungguhan.
 
 ## Status halaman
@@ -74,8 +92,8 @@ Autentikasi di `src/auth.js` hanya tiruan: isian apa pun diterima selama tidak k
 | Login | `01-login.dc.html` | Selesai |
 | Layout dan menu samping | semua halaman | Selesai |
 | Dashboard | `02-dashboard.dc.html` | Selesai |
-| Data pelanggar | `03-data-pelanggar.dc.html` | Belum |
-| Dialog detail | `04-detail-pelanggar.dc.html` | Belum |
-| Verifikasi | `05-verifikasi.dc.html` | Belum |
+| Data pelanggar | `03-data-pelanggar.dc.html` | Selesai (data tiruan) |
+| Dialog detail | `04-detail-pelanggar.dc.html` | Selesai (foto dan unduhan tiruan) |
+| Verifikasi | `05-verifikasi.dc.html` | Selesai (data tiruan) |
 
 Tema gelap sudah punya token (`data-theme="dark"` pada `<html>`), tetapi belum ada tombol pengganti tema.
