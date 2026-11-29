@@ -100,6 +100,8 @@ Autentikasi di `src/auth.js` hanya tiruan: isian apa pun diterima selama tidak k
 
 Tidak ada halaman Verifikasi terpisah; verifikasi dilakukan di tab Belum terverifikasi.
 
+Konten setelah login mengisi seluruh lebar layar. Batas `max-width: 1200px` di file desain sengaja tidak dipakai (permintaan pemilik proyek); jangan ditambahkan kembali.
+
 Satu perbedaan teks dari desain, sudah disetujui: catatan di dialog belum terverifikasi berbunyi "pindah ke tab Terverifikasi" (di desain "pindah ke Data pelanggar").
 
 Tema gelap sudah punya token (`data-theme="dark"` pada `<html>`), tetapi belum ada tombol pengganti tema.

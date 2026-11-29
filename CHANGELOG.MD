@@ -11,6 +11,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 - Dialog detail punya dua keadaan; pelanggar yang belum terverifikasi bisa diverifikasi dari dialog, dan verifikasi bisa dibatalkan.
 - Subjudul, pesan sukses, teks tab kosong, lebar minimum tabel, dan jumlah foto data contoh disesuaikan.
 - Dokumen desain di `docs/` dirapikan dan kini disimpan di repo.
+- Konten Dashboard dan Data pelanggar mengisi seluruh lebar layar; batas 1200px dari desain dihapus agar tidak ada ruang kosong di kanan.
 
 ### Dihapus
 
