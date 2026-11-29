@@ -115,13 +115,6 @@ button.chart__mark[data-active='true'] {
   pointer-events: none;
 }
 
-.chart__tooltip-title {
-  font-size: 12px;
-  line-height: 18px;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
 .chart__tooltip-row {
   display: flex;
   align-items: center;

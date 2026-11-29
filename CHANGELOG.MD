@@ -19,8 +19,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ### Ditambahkan (permintaan setelah desain)
 
-- Tooltip pada grafik "Tujuh hari terakhir": tanggal, jumlah terverifikasi, dan jumlah belum terverifikasi. Muncul saat disorot kursor, difokuskan dengan keyboard, atau diketuk.
-- Grafik per jam dibagi menjadi menit 00–29 dan 30–59, lengkap dengan legenda dan tooltip.
+- Tooltip pada kedua grafik Dashboard: jumlah pelanggar per warna, sesuai legenda. Muncul saat disorot kursor, difokuskan dengan keyboard, atau diketuk.
+- Grafik per jam dibagi menjadi menit 00–29 dan 30–59, lengkap dengan legenda.
 
 ### Ditambahkan
 

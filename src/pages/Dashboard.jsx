@@ -22,12 +22,10 @@ const HOURLY_LEGEND = [
 function toHourlyBars(hourly) {
   return hourly.map(({ hour, firstHalf, secondHalf }) => {
     const label = String(hour).padStart(2, '0')
-    const range = `Pukul ${label}.00–${label}.59 WIB`
     return {
       key: label,
       label,
-      title: range,
-      description: `${range}: ${firstHalf + secondHalf} pelanggar, ${firstHalf} pada menit 00–29, ${secondHalf} pada menit 30–59`,
+      description: `Pukul ${label}.00–${label}.59 WIB: ${firstHalf + secondHalf} pelanggar, ${firstHalf} pada menit 00–29, ${secondHalf} pada menit 30–59`,
       segments: [
         { key: 'secondHalf', value: secondHalf, variant: 'tinted' },
         { key: 'firstHalf', value: firstHalf, variant: 'solid' },
@@ -40,7 +38,6 @@ function toDailyBars(daily) {
   return daily.map(({ date, verified, unverified }) => ({
     key: date,
     label: formatShortDay(date),
-    title: formatLongDate(date),
     description: `${formatLongDate(date)}: ${verified + unverified} pelanggar, ${verified} terverifikasi, ${unverified} belum terverifikasi`,
     segments: [
       { key: 'unverified', value: unverified, variant: 'tinted' },

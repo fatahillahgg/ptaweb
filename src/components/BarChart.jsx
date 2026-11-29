@@ -8,10 +8,10 @@ const TOOLTIP_OFFSET_PX = 30
 
 /**
  * Grafik batang (bisa bertumpuk).
- * bars: [{ key, label, title, description, segments: [{ key, value, variant }] }]
+ * bars: [{ key, label, description, segments: [{ key, value, variant }] }]
  * Segmen digambar dari atas ke bawah sesuai urutan larik.
- * showTooltip: rincian per seri muncul saat batang disorot, difokuskan, atau diketuk.
- *   Butuh `legend` dan `title` pada tiap batang.
+ * showTooltip: jumlah per seri muncul saat batang disorot, difokuskan, atau diketuk.
+ *   Butuh `legend`.
  */
 export default function BarChart({ title, description, legend, bars, showTooltip = false }) {
   const [activeKey, setActiveKey] = useState(null)
@@ -131,12 +131,12 @@ function Tooltip({ bar, legend, position, bottom }) {
       style={{ left: `${position}%`, bottom, transform: `translateX(-${position}%)` }}
       aria-hidden="true"
     >
-      <p className="chart__tooltip-title">{bar.title}</p>
+      {/* Arti tiap warna sudah dijelaskan legenda, jadi cukup kotak warna dan angka. */}
       {legend.map((item) => (
         <p key={item.variant} className="chart__tooltip-row">
           <span className={`chart__swatch chart__swatch--${item.variant}`} />
           <strong>{bar.segments.find((s) => s.variant === item.variant).value}</strong>
-          <span>{item.label}</span>
+          <span>Pelanggar</span>
         </p>
       ))}
     </div>
